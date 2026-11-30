@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockMint — Programmable stock market demo on Base Sepolia</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>StockMint</h1>
+  <p class="sub">A programmable stock-market demo on Base — real tokenized stocks, plus a testnet demo market you can mint and burn.</p>
+  <p class="badges">
+    <span class="badge">Base Sepolia testnet</span>
+    <span class="badge">Demo only — no real value</span>
+    <span class="badge">Entry: Base Stocks Maxxing Season</span>
+  </p>
+</header>
+
+<section class="disclaimer">
+  <strong>Read this first.</strong>
+  The demo tokens below (<code>xAAPL</code>, <code>xNVDA</code>, <code>xTSLA</code>) are
+  <strong>synthetic testnet tokens</strong>. They are not shares, not backed by any asset,
+  carry no rights in any company, and have no monetary value. The “real” panel shows
+  Coinbase-issued tokenized stocks on Base mainnet for reference only — this demo does
+  not sell, issue, or trade them. Nothing here is investment advice.
+</section>
+
+<main>
+  <section id="real">
+    <h2>Real tokenized stocks on Base (mainnet, read-only)</h2>
+    <p class="note">Live on-chain data read from Base mainnet via the public RPC.
+    Supply comes from each token contract; the reference value comes from its Chainlink
+    NAV feed. A NAV is a reference value, <em>not</em> a live bid/ask or execution price.
+    Token details verified against the official
+    <a href="https://docs.base.org/sdks/tokenized-stocks/overview" target="_blank" rel="noopener">Coinbase Tokenized Stocks API</a>
+    on 30 Nov 2026.</p>
+    <div id="real-status" class="status">Loading live data…</div>
+    <table id="real-table">
+      <thead><tr>
+        <th>Token</th><th>On-chain supply</th><th>NAV reference (Chainlink)</th>
+        <th>NAV updated</th><th>Multiplier*</th><th>Links</th>
+      </tr></thead>
+      <tbody id="real-body"></tbody>
+    </table>
+    <p class="fine">* Multiplier converts token units to underlying shares (corporate actions).
+    Shown as published by the Tokenized Stocks API on 30 Nov 2026; the live multiplier is read on-chain by the token contract, not by this page.</p>
+  </section>
+
+  <section id="demo">
+    <h2>Demo market — Base Sepolia (testnet)</h2>
+    <p class="note">Three synthetic demo tokens, one per stock. Anyone can mint 10 demo tokens
+    per click (max 100 per address, ever) and burn them back. Every mint and burn is a real
+    transaction on Base Sepolia — check them on
+    <a href="https://sepolia.basescan.org" target="_blank" rel="noopener">Sepolia BaseScan</a>.
+    You need a wallet (e.g. MetaMask) on the Base Sepolia network and a little testnet ETH for gas.</p>
+    <div class="wallet-row">
+      <button id="connect-btn">Connect wallet</button>
+      <span id="wallet-status" class="status">Not connected.</span>
+    </div>
+    <div id="demo-status" class="status">Loading demo tokens…</div>
+    <div id="demo-cards" class="cards"></div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Reference data:</strong> the real panel reads Coinbase-issued B20 tokenized
+      stocks on Base mainnet — on-chain supply from the token contracts, NAV from their
+      Chainlink feeds.</li>
+      <li><strong>Demo market:</strong> <code>DemoStockToken</code> is a minimal ERC-20
+      (OpenZeppelin) deployed on Base Sepolia, one per stock, with a capped demo faucet
+      (<code>demoMint</code>) and <code>burn</code> to redeem. Contract source:
+      <a href="https://github.com/mohammad-modares/stockmint/blob/main/contracts/DemoStockToken.sol" target="_blank" rel="noopener">DemoStockToken.sol</a>.</li>
+      <li><strong>Programmable:</strong> the same building block can price, cap, or gate
+      minting by any on-chain rule — this demo keeps the rule simple and visible on purpose.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://x.com/0xmadirax" target="_blank" rel="noopener">Mohammad Modares (@0xmadirax)</a>
+  for the Base Stocks Maxxing Season (Programmable Stock Markets track).
+  Testnet demo — no real assets, no real money.
+  <a href="https://github.com/mohammad-modares/stockmint" target="_blank" rel="noopener">GitHub repo</a> ·
+  <a href="https://www.base.org/stocksmaxxing" target="_blank" rel="noopener">Contest page</a></p>
+</footer>
+
+<script src="ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
