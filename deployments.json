@@ -1,0 +1,32 @@
+{
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "deployer": "0x1962D1d629a40bd5CD2162C47938C773e818Dc0D",
+  "deployedAt": "2026-12-01T05:12:36.069Z",
+  "tokens": [
+    {
+      "name": "StockMint Demo Apple",
+      "symbol": "xAAPL",
+      "ticker": "AAPL",
+      "isin": "US0378331005",
+      "address": "0xDc821F5107C15AfAAa0e9D74a3eB697980Ff45e5",
+      "txHash": "0x551c9c92abdedaf6804615f37204e47e89c8ddb0f140fc32373be514a892e696"
+    },
+    {
+      "name": "StockMint Demo NVIDIA",
+      "symbol": "xNVDA",
+      "ticker": "NVDA",
+      "isin": "US67066G1040",
+      "address": "0x97581eb4F5bC281648F0F853C9e518A18251b913",
+      "txHash": "0x592769cd9e794414cedfb0ba266fd79d8d33713ff0b30a1d922bcc6a818c2e29"
+    },
+    {
+      "name": "StockMint Demo Tesla",
+      "symbol": "xTSLA",
+      "ticker": "TSLA",
+      "isin": "US88160R1014",
+      "address": "0x2205a5499679f9476838f2D8ca47Af2666edB9a2",
+      "txHash": "0xde8e69025305c415840c1f348c7cf69307d62ea8351eecefc4a8044d023b4873"
+    }
+  ]
+}
